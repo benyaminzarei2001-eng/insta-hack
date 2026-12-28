@@ -104,3 +104,28 @@ echo " "
         pause
     fi
 done
+import random
+import string
+
+letters = "farnoshpadzh"
+digits = "0123456789"
+chars = letters + digits
+
+random.seed()
+
+results = set()
+
+while len(results) < 200:
+    length = random.randint(8, 10)
+    password = ''.join(random.choices(chars, k=length))
+    results.add(password)
+
+# دقیقاً ۲۰۰۰ کاراکتر شامل جداکننده‌های خطی
+output = '\n'.join(results)
+output = output[:2000]
+
+with open("passlist.txt", "w", encoding="utf-8") as file:
+    file.write(output)
+
+print("Characters:", len(output))
+print("Saved to passlist.txt")
